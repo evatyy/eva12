@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動宇宙 - 首頁</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body><div style="position:relative;z-index:9999;padding:10px 18px;background:#171c34;color:white;font:14px system-ui"><a style="color:white;text-decoration:none" href="index.html">← 返回互動宇宙作品集</a></div>
+
+
+    
+    <nav class="navbar">
+        <div class="logo">✨ 互動宇宙 [ Bootstrap 版]</div>
+       
+        <ul class="nav-links">
+            <li><a href="互動宇宙.html" class="active" title="返回互動宇宙首頁">首頁</a></li>
+            <li><a href="quiz.html" title="前往互動測驗">進行測驗</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        
+        
+        
+        <div class="home-panel">
+            <header class="hero">
+                <h1>🔮 歡迎來到互動宇宙</h1>
+                <p>這是一個結合 CSS 特效與 JavaScript 邏輯的多頁式互動網站。</p>
+                <a class="btn btn-lg hero-quiz-link" href="quiz.html?playMusic=1" title="開始測驗並播放背景音樂">前往下一頁測驗 ➔</a>
+            </header>
+
+            <section id="about" class="quiz-container">
+                <h2>👤 關於我</h2>
+                <p style="margin-top: 15px; line-height: 1.8; color: #4a5568;">
+                    嗨！我是這次網頁設計作業的創作者。這是我第一次挑戰將 HTML、CSS 與 JavaScript 結合，建立出一個具備動態心理測驗功能的互動式網頁。在學習前端設計的過程中，我發現透過程式碼讓網頁「動起來」是一件非常有成就感的事！
+                </p>
+            </section>
+
+            <section id="contact" class="quiz-container">
+                <h2>📬 聯絡我</h2>
+                <p style="margin-top: 15px; color: #4a5568;">如果你對這個測驗有任何想法，歡迎透過以下方式聯繫我：</p>
+                <div style="margin-top: 15px; color: #4a5568; line-height: 2;">
+                    <p>📧 電子信箱：xxxxx@gmail.com</p>
+                    <p>🏢 學校班級：xxxxx專班</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="index-action-row">
+            <button type="button" id="showTongueTwister" class="btn btn-primary btn-lg" title="開啟繞口令視窗">顯示繞口令</button>
+            <button type="button" class="btn btn-outline-danger btn-lg" disabled title="這個按鈕目前停用">這是 Disabled 按鈕</button>
+        </div>
+
+    </main>
+
+    <dialog class="dialog bg-white" id="tongueTwisterModal" aria-labelledby="tongueTwisterTitle">
+        <div class="dialog-header">
+            <h2 class="dialog-title" id="tongueTwisterTitle">繞口令</h2>
+            <button type="button" class="btn-close" id="closeTongueTwister" aria-label="關閉"></button>
+        </div>
+        <div class="dialog-body tongue-twister-text">
+            <p>黑化肥發灰，灰化肥發黑。</p>
+            <p>黑化肥發灰會揮發，灰化肥揮發會發黑。</p>
+            <p>黑化肥揮發發灰會花飛，灰化肥揮發發黑會飛花。</p>
+        </div>
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-secondary" id="closeTongueTwisterFooter">關閉視窗</button>
+        </div>
+    </dialog>
+
+    <audio id="home-music" preload="metadata" autoplay loop hidden>
+        <source src="輕音樂.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+        const homeMusic = document.getElementById('home-music');
+        const homeParams = new URLSearchParams(window.location.search);
+        if (homeParams.get('showplayer') === '1') {
+            homeMusic.controls = true;
+            homeMusic.hidden = false;
+        }
+        homeMusic.play().catch(function() {
+            // 若瀏覽器限制自動播放，可用 ?showplayer=1 顯示播放器手動播放。
+        });
+
+        const tongueTwisterDialog = document.getElementById('tongueTwisterModal');
+        document.getElementById('showTongueTwister').addEventListener('click', function() {
+            tongueTwisterDialog.showModal();
+        });
+        document.getElementById('closeTongueTwister').addEventListener('click', function() {
+            tongueTwisterDialog.close();
+        });
+        document.getElementById('closeTongueTwisterFooter').addEventListener('click', function() {
+            tongueTwisterDialog.close();
+        });
+        tongueTwisterDialog.addEventListener('click', function(event) {
+            if (event.target === tongueTwisterDialog) {
+                tongueTwisterDialog.close();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
